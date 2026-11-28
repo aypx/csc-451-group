@@ -97,8 +97,10 @@ def predict(model, img):
 # 4. The page
 # ---------------------------------------------------------------
 # CHANGE: your project's title and instructions.
-st.title("My Image Classifier")
-st.write("Upload a photo. The model predicts its class.")
+st.title("ASL Hand Sign Classifier App")
+st.write("Upload a photo of an ASL sign, the model will predict which letter is contained in the photo.")
+st.write("Upload a photo of an ASL sign, the model will predict ")
+st.subheader("Supported alphabet: A, B, C, D, E, I, K, L, V, and Y.")
 
 model, classes = load_model()
 
@@ -106,7 +108,7 @@ file = st.file_uploader("Choose an image", type=["jpg", "jpeg", "png"])
 
 if file is not None:
     img = Image.open(file).convert("RGB")
-    st.image(img, caption="Your image", width=250)
+    st.image(img, caption="Your ASL sign", width=250)
 
     probs = predict(model, img)
     best = probs.argmax().item()
