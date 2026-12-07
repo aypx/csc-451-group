@@ -120,4 +120,20 @@ if file is not None:
                           "probability": probs.tolist()})
     st.bar_chart(chart, x="class", y="probability")
 
+with st.expander("About This Model"):
+    st.markdown("""
+    This application uses a **ResNet18 CNN** to recognize 10 ASL letters.
+
+    **Model Information:**
+    - Architecture: ResNet18
+    - Image size: 224 × 224 pixels
+    - Training method: Transfer learning
+    - Dataset: 2,919 images
+    - Best validation accuracy: 100%
+
+    **Supported letters:** A, B, C, D, E, I, K, L, V, and Y.
+
+    This is a student project and is not intended to replace ASL instruction or interpretation.
+    """)
+
 st.caption("A class project model. Do not rely on it for real decisions.")
