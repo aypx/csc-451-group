@@ -12,17 +12,35 @@ This web application was designed to allow users to learn ASL signs and practice
 -Licensing: All images were voluntarily captured by team members with consent to participate in this project.
 
 ---
-time	note	model	image_size	flip	batch_size	lr_head	fine_tune	lr_fine	lr_scratch	epochs_run	seed	baseline_val	best_val_acc
-2026-11-28 16:52	first run: default settings	resnet18	224	TRUE	32	0.001	TRUE	0.0001	0.001	14	0	0.1095	0.9927
-2026-12-03 17:31	first run: ResNet18 with 12 epochs	resnet18	224	TRUE	32	0.001	TRUE	0.0001	0.001	12	0	0.1027	1
-2026-12-05 0:13	first run: Tested an MLP instead of ResNet18; image size 64	mlp	64	TRUE	32	0.001	TRUE	0.0001	0.001	13	0	0.1027	0.8082
-2026-12-05 0:44	resnet18: no horizontal flip	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	11	0	0.1027	1
-2026-12-05 2:46	resnet18 lower fine tune learning rate to 3e-5	resnet18	224	TRUE	32	0.001	TRUE	3.00E-05	0.001	14	0	0.1027	1
-2026-12-05 3:21	resnet18 lower fine tuning lr and unflipped	resnet18	224	FALSE	32	0.001	TRUE	3.00E-05	0.001	14	0	0.1027	1
-2026-12-06 17:16	first run: Repeated training without flipping	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	12	0	0.1027	1
-2026-12-07 0:02	first run: default settings	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	11	0	0.1027	1
-2026-12-07 0:32	Batch size 16 	resnet18	224	FALSE	16	0.001	TRUE	0.0001	0.001	11	0	0.1027	0.9977
-2026-12-07 1:03	higher fine tuning learning rate	resnet18	224	FALSE	16	0.001	TRUE	5.00E-05	0.001	13	0	0.1027	1
-2026-12-07 3:55	seed value of 42	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	12	42	0.1027	1
-2026-12-07 4:36	seed value of 3	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	12	3	0.1027	1
-2026-12-07 5:59	seed value of 123	resnet18	224	FALSE	32	0.001	TRUE	0.0001	0.001	13	123	0.1027	1
+## Model Experiments
+
+The following table summarizes our 13 training experiments. We tested different model architectures, image augmentation settings, batch sizes, fine-tuning learning rates, and random seeds.
+
+| # | Date | Experiment | Model | Flip | Batch Size | Fine-Tuning LR | Epochs | Seed | Validation Accuracy |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| 1 | Nov 28 | Initial default settings | ResNet18 | Yes | 32 | 0.0001 | 14 | 0 | 99.27% |
+| 2 | Dec 3 | ResNet18 with 12 epochs | ResNet18 | Yes | 32 | 0.0001 | 12 | 0 | 100% |
+| 3 | Dec 5 | MLP comparison (image size 64) | MLP | Yes | 32 | 0.0001 | 13 | 0 | 80.82% |
+| 4 | Dec 5 | No horizontal flipping | ResNet18 | No | 32 | 0.0001 | 11 | 0 | 100% |
+| 5 | Dec 5 | Lower fine-tuning learning rate | ResNet18 | Yes | 32 | 0.00003 | 14 | 0 | 100% |
+| 6 | Dec 5 | Lower LR and no flipping | ResNet18 | No | 32 | 0.00003 | 14 | 0 | 100% |
+| 7 | Dec 6 | No flipping, default LR | ResNet18 | No | 32 | 0.0001 | 12 | 0 | 100% |
+| 8 | Dec 7 | No flipping, default LR | ResNet18 | No | 32 | 0.0001 | 11 | 0 | 100% |
+| 9 | Dec 7 | Batch size 16 | ResNet18 | No | 16 | 0.0001 | 11 | 0 | 99.77% |
+| 10 | Dec 7 | Higher fine-tuning LR | ResNet18 | No | 16 | 0.00005 | 13 | 0 | 100% |
+| 11 | Dec 7 | Random seed 42 | ResNet18 | No | 32 | 0.0001 | 12 | 42 | 100% |
+| 12 | Dec 7 | Random seed 3 | ResNet18 | No | 32 | 0.0001 | 12 | 3 | 100% |
+| 13 | Dec 7 | Random seed 123 | ResNet18 | No | 32 | 0.0001 | 13 | 123 | 100% |
+
+### Random Seed Results
+
+We also evaluated the model using three different random seeds while keeping the training configuration consistent.
+
+| Random Seed | Validation Accuracy |
+|---:|---:|
+| 0 | 100% |
+| 42 | 100% |
+| 3 | 100% |
+| 123 | 100% |
+
+The model achieved 100% validation accuracy across all four seed runs.
