@@ -11,6 +11,18 @@ This web application was designed to allow users to learn ASL signs and practice
 -Classes: Images were organized into 10 class folders with each supported letter (`A, B, C, D, E, I, K, L, V, Y`). There were about 280-310 images in each class.
 -Licensing: All images were voluntarily captured by team members with consent to participate in this project.
 
+3. Model
+-Architecture: Fine-tuned ResNet18 model pre-trained on ImageNet.
+-Parameters: ~11.18M parameters.
+-Why ResNet1?: ResNet-18 has convolutional layers that are more suitable for our image processing than our MLP baseline for example, which treats an image as a 1D vector.
+  -Transfer learning on a ~2900 image dataset attempts to avoid overfitting by training from scratch.
+
+4. Training
+Hardware: We utilized the Google Colab T4 GPU.
+Training time: It took about 2-4 minutes per run of the ResNet18 model to train, 14 total epochs.
+  1. Phase 1: Frozen backbone from epochs 1-5
+  2. Phase 2: Full fine-tuning from epochs 6-14 with a lower fine-tune learning rate, along with an unflipped image set. Images were scaled to 224x224 pixels, with a batch size of 32.
+
 ---
 ## Experiment Log
 
