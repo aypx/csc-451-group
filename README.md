@@ -42,4 +42,19 @@ Training time: It took about 2-4 minutes per run of the ResNet18 model to train,
 | 12 | Changed random seed to 3 | ResNet18, flip OFF, batch 32, LR 0.0001 | 100% | 12 | Not recorded |
 | 13 | Changed random seed to 123 | ResNet18, flip OFF, batch 32, LR 0.0001 | 100% | 13 | Not recorded |
 
+6. Results
+-Baseline: 80.82% MLP baseline accuracy
+-Final ResNet18 model: 99.54% test accuracy.
+-When Tested in Streamlit app the model confidently ASL signs of unknown hands.
 
+7. Error Analysis
+-Misclassification: On the 438 images test set, 4 were misclassified. The letter L was misclassified twice, with relatively high confidence levels.
+-Image analysis: Images captured in quick succession may inflate test accuracy even with variation in backgrounds.
+-Streamlit app: Testing in the Streamlit app gave us confidence that the model could correctly identify hand shapes, and wasn’t memorizing the data it was trained on.
+
+8. How to run
+git clone <your-repo-url>
+cd <your-project-folder>
+cd app
+python -m streamlit run app.py
+-Visit http://localhost:3000
